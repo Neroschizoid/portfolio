@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zoidspace | Rohan Kumar Gautam</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Interactive Background Grid -->
+    <div class="dot-grid-base"></div>
+    <div class="dot-grid-glow"></div>
+
+    <nav>
+        <div class="logo">zoidspace</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#tech">Tech</a>
+            <a href="#" id="resume-btn" class="btn-resume">Resume</a>
+            <a href="#" class="btn-blog">Blog</a>
+            <i class="fa-regular fa-moon" style="cursor: pointer; font-size: 1.2rem;"></i>
+        </div>
+    </nav>
+
+    <main id="home">
+        
+        <!-- Left: White space blob + Gaming Gear -->
+        <div class="decoration decor-left floating">
+            <svg viewBox="0 0 400 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Define the shape of the blob so we can clip the moving stars inside of it -->
+                    <clipPath id="leftBlobClip">
+                        <path d="M50 80C20 180 80 280 20 400C-20 480 30 550 150 500C300 450 380 500 350 350C320 200 350 80 200 50C100 30 70 20 50 80Z"/>
+                    </clipPath>
+                    <!-- Define a reusable 4-point star for variety -->
+                    <g id="sparkle" fill="black">
+                        <path d="M0 -6 Q 0 0 6 0 Q 0 0 0 6 Q 0 0 -6 0 Q 0 0 0 -6 Z"/>
+                    </g>
+                </defs>
+
+                <!-- Solid White Background -->
+                <path d="M50 80C20 180 80 280 20 400C-20 480 30 550 150 500C300 450 380 500 350 350C320 200 350 80 200 50C100 30 70 20 50 80Z" fill="white"/>
+                
+                <!-- Animated Streaming Stars (Clipped to the Blob) -->
+                <g clip-path="url(#leftBlobClip)">
+                    <g class="stream-anim-down">
+                        <!-- Group 1 -->
+                        <circle cx="100" cy="50" r="2" fill="black"/><circle cx="280" cy="80" r="1.5" fill="black"/>
+                        <circle cx="200" cy="150" r="3" fill="black"/><circle cx="50" cy="250" r="1" fill="black"/>
+                        <circle cx="320" cy="300" r="2.5" fill="black"/><circle cx="150" cy="400" r="2" fill="black"/>
+                        <circle cx="80" cy="450" r="3" fill="black"/><circle cx="250" cy="480" r="1.5" fill="black"/>
+                        <circle cx="120" cy="100" r="2.5" fill="black"/><circle cx="300" cy="220" r="1.5" fill="black"/>
+                        <circle cx="180" cy="350" r="2" fill="black"/><circle cx="60" cy="500" r="2" fill="black"/>
+                        <use href="#sparkle" x="150" y="80" /><use href="#sparkle" x="290" y="380" transform="scale(0.8)"/>
+                        <use href="#sparkle" x="70" y="320" transform="scale(1.2)"/>
+                        <path d="M200 180L208 172L212 180" stroke="black" fill="none" stroke-width="1.5"/>
+
+                        <!-- Group 2 (Offset by exactly 600px up to create a seamless loop) -->
+                        <g transform="translate(0, -600)">
+                            <circle cx="100" cy="50" r="2" fill="black"/><circle cx="280" cy="80" r="1.5" fill="black"/>
+                            <circle cx="200" cy="150" r="3" fill="black"/><circle cx="50" cy="250" r="1" fill="black"/>
+                            <circle cx="320" cy="300" r="2.5" fill="black"/><circle cx="150" cy="400" r="2" fill="black"/>
+                            <circle cx="80" cy="450" r="3" fill="black"/><circle cx="250" cy="480" r="1.5" fill="black"/>
+                            <circle cx="120" cy="100" r="2.5" fill="black"/><circle cx="300" cy="220" r="1.5" fill="black"/>
+                            <circle cx="180" cy="350" r="2" fill="black"/><circle cx="60" cy="500" r="2" fill="black"/>
+                            <use href="#sparkle" x="150" y="80" /><use href="#sparkle" x="290" y="380" transform="scale(0.8)"/>
+                            <use href="#sparkle" x="70" y="320" transform="scale(1.2)"/>
+                            <path d="M200 180L208 172L212 180" stroke="black" fill="none" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Group 3 (Offset by another 600) -->
+                        <g transform="translate(0, -1200)">
+                            <circle cx="100" cy="50" r="2" fill="black"/><circle cx="280" cy="80" r="1.5" fill="black"/>
+                        </g>
+                    </g>
+                </g>
+                
+                <!-- 2D Keyboard (Black on White) -->
+                <g transform="translate(100, 250) rotate(-15)">
+                    <rect x="0" y="0" width="120" height="40" rx="4" fill="black"/>
+                    <path d="M10 10H110 M10 20H110 M10 30H110" stroke="white" stroke-width="1.5" opacity="0.8"/>
+                    <path d="M20 10V30 M40 10V30 M60 10V30 M80 10V30 M100 10V30" stroke="white" stroke-width="1.5" opacity="0.8"/>
+                </g>
+
+                <!-- 2D Mouse (Black on White) -->
+                <g transform="translate(250, 320) rotate(10)">
+                    <path d="M0 20C0 10 10 0 25 0C40 0 50 10 50 20V40C50 50 40 60 25 60C10 60 0 50 0 40V20Z" fill="black"/>
+                    <path d="M25 0V20 M0 20H50" stroke="white" stroke-width="2"/>
+                </g>
+
+                <!-- 2D Controller (Black on White) -->
+                <g transform="translate(120, 380) rotate(5) scale(0.9)">
+                    <path d="M10 20C10 10 20 0 40 0H80C100 0 110 10 110 20V40C110 50 100 60 90 60L75 45H45L30 60C20 60 10 50 10 40V20Z" fill="black"/>
+                    <circle cx="35" cy="30" r="5" fill="white"/>
+                    <circle cx="85" cy="25" r="3" fill="white"/>
+                    <circle cx="95" cy="35" r="3" fill="white"/>
+                </g>
+                
+                <!-- Extra floating pebble/planet -->
+                <path d="M120 480C110 490 130 520 160 510C180 500 190 480 170 470C150 460 130 470 120 480Z" fill="white"/>
+                
+            </svg>
+        </div>
+
+        <!-- Right: White space blob + 2D Developer (Sitting, Laptop) -->
+        <div class="decoration decor-right floating-delayed">
+            <svg viewBox="0 0 400 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Define the shape of the blob so we can clip the moving stars inside of it -->
+                    <clipPath id="rightBlobClip">
+                        <path d="M350 100C380 200 320 300 350 450C380 550 250 550 150 500C50 450 0 350 50 250C100 150 150 50 250 80C300 90 330 50 350 100Z"/>
+                    </clipPath>
+                    <!-- Reusable star for right side too -->
+                    <g id="sparkle-right" fill="black">
+                        <path d="M0 -6 Q 0 0 6 0 Q 0 0 0 6 Q 0 0 -6 0 Q 0 0 0 -6 Z"/>
+                    </g>
+                </defs>
+
+                <!-- Solid White Background -->
+                <path d="M350 100C380 200 320 300 350 450C380 550 250 550 150 500C50 450 0 350 50 250C100 150 150 50 250 80C300 90 330 50 350 100Z" fill="white"/>
+                
+                <!-- Animated Streaming Stars (Clipped to the Blob) (Flowing UP) -->
+                <g clip-path="url(#rightBlobClip)">
+                    <g class="stream-anim-up">
+                        <!-- Group 1 -->
+                        <circle cx="300" cy="120" r="2" fill="black"/><circle cx="120" cy="150" r="1.5" fill="black"/>
+                        <circle cx="80" cy="250" r="3" fill="black"/><circle cx="280" cy="300" r="1.5" fill="black"/>
+                        <circle cx="150" cy="350" r="2.5" fill="black"/><circle cx="350" cy="400" r="2" fill="black"/>
+                        <circle cx="200" cy="450" r="3" fill="black"/><circle cx="100" cy="500" r="2" fill="black"/>
+                        <circle cx="250" cy="180" r="2" fill="black"/><circle cx="60" cy="320" r="2.5" fill="black"/>
+                        <circle cx="320" cy="220" r="1.5" fill="black"/><circle cx="180" cy="520" r="2" fill="black"/>
+                        <use href="#sparkle-right" x="250" y="280"/><use href="#sparkle-right" x="90" y="420" transform="scale(0.8)"/>
+                        <use href="#sparkle-right" x="320" y="480" transform="scale(1.2)"/>
+                        <path d="M260 150L268 142L272 150" stroke="black" fill="none" stroke-width="1.5"/>
+
+                        <!-- Group 2 (Offset by exactly 600px down to loop smoothly flowing UP) -->
+                        <g transform="translate(0, 600)">
+                            <circle cx="300" cy="120" r="2" fill="black"/><circle cx="120" cy="150" r="1.5" fill="black"/>
+                            <circle cx="80" cy="250" r="3" fill="black"/><circle cx="280" cy="300" r="1.5" fill="black"/>
+                            <circle cx="150" cy="350" r="2.5" fill="black"/><circle cx="350" cy="400" r="2" fill="black"/>
+                            <circle cx="200" cy="450" r="3" fill="black"/><circle cx="100" cy="500" r="2" fill="black"/>
+                            <circle cx="250" cy="180" r="2" fill="black"/><circle cx="60" cy="320" r="2.5" fill="black"/>
+                            <circle cx="320" cy="220" r="1.5" fill="black"/><circle cx="180" cy="520" r="2" fill="black"/>
+                            <use href="#sparkle-right" x="250" y="280"/><use href="#sparkle-right" x="90" y="420" transform="scale(0.8)"/>
+                            <use href="#sparkle-right" x="320" y="480" transform="scale(1.2)"/>
+                            <path d="M260 150L268 142L272 150" stroke="black" fill="none" stroke-width="1.5"/>
+                        </g>
+                    </g>
+                </g>
+
+                <!-- 2D Developer Illustration -->
+                <g transform="translate(100, 200) scale(1.1)">
+                    
+                    <!-- Crossed Legs -->
+                    <path d="M30 180 C10 160, 5 120, 40 100 C70 80, 100 130, 100 130 C100 130, 140 80, 170 100 C200 120, 190 160, 170 180 Z" fill="white" stroke="black" stroke-width="2"/>
+                    <path d="M105 180 L105 130" stroke="black" stroke-width="2"/>
+                    <path d="M105 180 C80 180, 40 180, 30 180" stroke="black" stroke-width="2"/>
+                    <path d="M105 180 C130 180, 170 180, 180 180" stroke="black" stroke-width="2"/>
+
+                    <!-- Black Shirt / Jacket -->
+                    <path d="M85 30 C50 60, 40 100, 40 140 C40 160, 140 160, 160 140 C170 100, 150 60, 115 30 Z" fill="black"/>
+                    <!-- White lines inside the jacket for texture -->
+                    <path d="M100 30 V100" stroke="white" stroke-width="1.5"/>
+                    <path d="M85 60 C65 80, 50 100, 60 120" stroke="white" stroke-width="1.5" fill="none"/>
+                    <path d="M115 60 C135 80, 145 100, 135 120" stroke="white" stroke-width="1.5" fill="none"/>
+                    <path d="M100 100 C120 105, 140 100, 150 90" stroke="white" stroke-width="1.5" fill="none"/>
+
+                    <!-- Neck/Collar -->
+                    <path d="M90 25 L100 40 L110 25" fill="white"/>
+
+                    <!-- Head -->
+                    <path d="M85 -10 C85 -25, 115 -25, 115 -10 C120 5, 105 20, 100 25 C95 20, 80 5, 85 -10 Z" fill="white" stroke="black" stroke-width="1.5"/>
+                    <!-- Smile/Nose detail -->
+                    <path d="M100 5 C102 8, 105 8, 106 5" stroke="black" stroke-width="1" fill="none"/>
+                    <path d="M98 0 L100 5" stroke="black" stroke-width="1" fill="none"/>
+
+                    <!-- Hair (Black overlapping) -->
+                    <path d="M82 -10 C80 -30, 110 -35, 120 -15 C115 -5, 105 -15, 100 -10 C90 -10, 85 0, 82 -10 Z" fill="black"/>
+                    
+                    <!-- Laptop (Side perspective resting on lap) -->
+                    <path d="M5 140 H60 L80 80 H25 Z" fill="black"/>
+                    <!-- Screen inner part (White) -->
+                    <path d="M15 135 H55 L70 85 H30 Z" fill="white"/>
+                    <circle cx="45" cy="110" r="6" fill="black"/> <!-- Logo -->
+                    
+                    <!-- Laptop base -->
+                    <path d="M5 140 L20 150 H120 L100 140 Z" fill="white" stroke="black" stroke-width="1.5"/>
+                </g>
+            </svg>
+        </div>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="greeting">HI, I'M</p>
+                <h1 class="main-title">ROHAN KUMAR<br>GAUTAM</h1>
+                <p class="description">Competitive Programmer, Full Stack Developer, and Tech Enthusiast building digital products that scale.</p>
+                
+                <a href="#" id="github-cta" class="btn-github">
+                    <i class="fa-brands fa-github"></i>
+                    Take a look at Github
+                </a>
+
+                <p class="stats-hint">Click to see stats.</p>
+                <div class="socials">
+                    <a href="#" id="leetcode-link" title="LeetCode">
+                        <!-- Custom Minimalist LeetCode -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.483 0a1.374 1.374 0 0 0-.961.414l-4.377 4.344a1.353 1.353 0 0 0-.001 1.931c.339.334.782.517 1.246.517.436 0 .864-.158 1.189-.444l4.385-4.35a1.347 1.347 0 0 0-.001-1.916c-.339-.335-.783-.518-1.247-.518.01 0-.012 0-.033 0zm-5.111 5.314c-.161.161-.252.378-.252.606 0 .229.091.446.252.607.161.161.378.252.607.252.228 0 .446-.091.606-.252.162-.161.253-.378.253-.607 0-.228-.091-.446-.253-.606a.853.853 0 0 0-.606-.253c-.229 0-.446.092-.607.253zM16.145 3.328l-8.494 8.423c-.161.161-.252.378-.252.606 0 .229.091.446.252.607l8.494 8.423a.855.855 0 0 0 .606.253.855.855 0 0 0 .607-.253.855.855 0 0 0 0-1.213L9.61 12.357l7.749-7.697a.855.855 0 0 0 0-1.213.855.855 0 0 0-1.214 0z"/>
+                        </svg>
+                    </a>
+                    <a href="#" id="codeforces-link" title="Codeforces">
+                        <!-- Custom Minimalist Codeforces -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="2" y="10" width="5" height="12" rx="1"/>
+                            <rect x="9" y="5" width="6" height="17" rx="1"/>
+                            <rect x="17" y="13" width="5" height="9" rx="1"/>
+                        </svg>
+                    </a>
+                    <a href="#" id="github-link" title="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i>
+        </div>
+
+        <section id="projects" class="projects-section">
+            <div class="tech-header">
+                <h2 class="tech-title">projects.</h2>
+                <p class="tech-subtitle">Select a stream and travel through the wormhole.</p>
+            </div>
+
+            <div class="wormhole-arena" id="wormhole-arena">
+                <!-- Center Rotating Wormhole (Dynamic Canvas) -->
+                <div class="wormhole-center">
+                    <canvas id="wormhole-canvas"></canvas>
+                </div>
+
+                <!-- Streams and Cards -->
+                <!-- Top Left -->
+                <div class="project-branch branch-tl" data-id="1">
+                    <div class="project-card">
+                        <h3>Project Zero</h3>
+                        <p>Initial overview missing. Ready to receive data.</p>
+                    </div>
+                </div>
+
+                <!-- Top Right -->
+                <div class="project-branch branch-tr" data-id="2">
+                    <div class="project-card">
+                        <h3>Project One</h3>
+                        <p>Initial overview missing. Ready to receive data.</p>
+                    </div>
+                </div>
+
+                <!-- Bottom Left -->
+                <div class="project-branch branch-bl" data-id="3">
+                    <div class="project-card">
+                        <h3>Project Two</h3>
+                        <p>Initial overview missing. Ready to receive data.</p>
+                    </div>
+                </div>
+
+                <!-- Bottom Right -->
+                <div class="project-branch branch-br" data-id="4">
+                    <div class="project-card">
+                        <h3>Project Three</h3>
+                        <p>Initial overview missing. Ready to receive data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inner Layer (Hidden by default) -->
+            <div class="inner-layer" id="inner-layer">
+                <div class="tunnel-edges"></div>
+                <div class="inner-content">
+                    <button class="btn-exit" id="btn-exit"><i class="fa-solid fa-arrow-left"></i> ESCAPE WORMHOLE</button>
+                    <h2 id="inner-title" class="main-title">Placeholder</h2>
+                    
+                    <div class="inner-details">
+                        <div class="detail-block">
+                            <h4>What it does</h4>
+                            <p id="inner-desc">Detailed explanation will be loaded here later.</p>
+                        </div>
+                        <div class="detail-block">
+                            <h4>Tech Stack</h4>
+                            <p id="inner-tech">Placeholder Stack</p>
+                        </div>
+                        <div class="detail-block" style="margin-top: 2rem;">
+                            <a href="#" id="inner-link" class="btn-github"><i class="fa-solid fa-link"></i> View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="tech-section">
+            <div class="tech-header">
+                <h2 class="tech-title">tech.</h2>
+                <p class="tech-subtitle">In my personal journey, I already worked with some technologies, and here they are:</p>
+            </div>
+
+            <!-- SVG Overlay for connector lines drawn by JS -->
+            <svg id="tech-connectors" class="tech-connectors-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+            <div class="tech-container">
+                <!-- Left: Skills Grid -->
+                <div class="tech-skills">
+                    
+                    <div class="skill-category">
+                        <div class="skill-tag" data-tag="General"><span>General</span></div>
+                        <div class="skill-grid">
+                            <div class="skill-item"><i class="fa-solid fa-c skill-icon"></i><span class="skill-name">C / C++</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-python skill-icon"></i><span class="skill-name">Python</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-js skill-icon"></i><span class="skill-name">JavaScript (ES6+)</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-diagram-project skill-icon"></i><span class="skill-name">Data Structures & Algorithms</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-cubes skill-icon"></i><span class="skill-name">OOP</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-server skill-icon"></i><span class="skill-name">System Design</span></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-tag" data-tag="Web"><span>Web</span></div>
+                        <div class="skill-grid">
+                            <div class="skill-item"><i class="fa-solid fa-plug skill-icon"></i><span class="skill-name">REST APIs</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-key skill-icon"></i><span class="skill-name">JWT Auth</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-network-wired skill-icon"></i><span class="skill-name">WebSockets</span></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-tag" data-tag="Frameworks"><span>Frameworks</span></div>
+                        <div class="skill-grid">
+                            <div class="skill-item"><i class="fa-brands fa-node-js skill-icon"></i><span class="skill-name">Node.js</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-bolt skill-icon"></i><span class="skill-name">Express.js</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-sitemap skill-icon"></i><span class="skill-name">Microservices Arch</span></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-tag" data-tag="AI/ML"><span>AI/ML</span></div>
+                        <div class="skill-grid">
+                            <div class="skill-item"><i class="fa-solid fa-brain skill-icon"></i><span class="skill-name">RAG Pipelines</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-microchip skill-icon"></i><span class="skill-name">Local LLM Deployment</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-robot skill-icon"></i><span class="skill-name">MCP</span></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-tag" data-tag="Data"><span>Data</span></div>
+                        <div class="skill-grid">
+                            <div class="skill-item"><i class="fa-solid fa-database skill-icon"></i><span class="skill-name">PostgreSQL</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-leaf skill-icon"></i><span class="skill-name">MongoDB</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-database skill-icon"></i><span class="skill-name">MySQL</span></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-tag" data-tag="Scraping"><span>Web Scraping</span></div>
+                        <div class="skill-grid">
+                            <div class="skill-item"><i class="fa-solid fa-bolt skill-icon"></i><span class="skill-name">asyncio / httpx</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-chrome skill-icon"></i><span class="skill-name">Playwright</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-spider skill-icon"></i><span class="skill-name">BeautifulSoup</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-vial skill-icon"></i><span class="skill-name">SeleniumBase</span></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-tag" data-tag="DevOps"><span>DevOps</span></div>
+                        <div class="skill-grid">
+                            <div class="skill-item"><i class="fa-solid fa-terminal skill-icon"></i><span class="skill-name">Shell Scripting</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-aws skill-icon"></i><span class="skill-name">AWS Basics</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-docker skill-icon"></i><span class="skill-name">Docker</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-git-alt skill-icon"></i><span class="skill-name">Git</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-code-merge skill-icon"></i><span class="skill-name">CI/CD basics</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-microchip skill-icon"></i><span class="skill-name">CUDA</span></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Matrix Stream & Tron Character -->
+                <div class="tech-artwork matrix-zone" id="matrix-zone">
+
+                    <!-- High-Tech Collector Bar -->
+                    <div class="matrix-top-bar" id="matrix-top-bar">
+                        <div class="bar-pulse-line"></div>
+                        <div class="bar-nodes">
+                            <span class="bar-node active"></span>
+                            <span class="bar-label">SYS://TECH_STACK</span>
+                            <span class="bar-node"></span>
+                            <span class="bar-label">INPUT_STREAM</span>
+                            <span class="bar-node"></span>
+                            <span class="bar-label">COMPILE</span>
+                            <span class="bar-node active"></span>
+                        </div>
+                        <!-- The port dots where connector lines arrive -->
+                        <div class="bar-ports" id="bar-ports"></div>
+                    </div>
+
+                    <canvas id="tech-matrix-canvas"></canvas>
+                    
+                    <!-- Tron Character -->
+                    <div class="tron-container">
+                        <img src="tron.png" alt="Tron character" class="tron-img"/>
+                    </div>
+
+                    <!-- Falling cubes canvas – sits above Tron image -->
+                    <canvas id="tron-cubes-canvas"></canvas>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="contact-shell">
+                <div class="contact-bg contact-bg-left" aria-hidden="true"></div>
+                <div class="contact-bg contact-bg-right" aria-hidden="true">
+                    <i class="fa-regular fa-circle"></i>
+                </div>
+
+                <div class="contact-content">
+                    <h2 class="contact-title">WANT TO HAVE AN<br>AWESOME PROJECT DONE?</h2>
+
+                    <form class="contact-form" action="#" method="post" onsubmit="return false;">
+                        <input id="contact-email" type="email" placeholder="Enter your e-mail here" autocomplete="email">
+                        <button id="contact-submit" type="button">Contact</button>
+                    </form>
+                </div>
+
+                <footer class="site-footer">
+                    <div class="footer-left">
+                        <p class="listening-label">i'm currently listening to</p>
+                        <p class="listening-song" id="listening-song">
+                            <i class="fa-brands fa-spotify"></i>
+                            <span id="listening-song-text">Not playing right now</span>
+                        </p>
+                        <p class="footer-meta">
+                            <span id="footer-year"></span> | New Delhi, India
+                        </p>
+                    </div>
+
+                    <div class="footer-right">
+                        <div class="footer-socials">
+                            <a href="#" id="footer-github" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="#" id="footer-linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#" id="footer-x" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" id="footer-email" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <div id="stats-modal" class="stats-modal" aria-hidden="true">
+            <div class="stats-modal-backdrop" id="stats-modal-backdrop"></div>
+            <div class="stats-modal-enfold" id="stats-modal-enfold" aria-hidden="true"></div>
+            <div class="stats-modal-panel" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+                <button class="stats-modal-close" id="stats-modal-close" aria-label="Close stats modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="stats-modal-head">
+                    <h3 id="stats-modal-title">Stats</h3>
+                    <a id="stats-modal-profile-link" href="#" target="_blank" rel="noopener noreferrer">Open profile</a>
+                </div>
+                <div id="stats-modal-content" class="stats-modal-content"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
